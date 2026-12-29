@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080710">
+  <meta name="description" content="雨夜合租：一部面向成年人的互动情色小说小游戏。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>雨夜合租 · 18+ 成人互动小说</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-visual="living" data-heat="1">
+  <div class="ambient" aria-hidden="true">
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="aurora aurora-c"></div>
+    <div class="bg-rain"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <div id="app" class="app">
+    <header class="topbar">
+      <button id="brandBtn" class="brand" type="button" aria-label="雨夜合租，返回标题">
+        <span class="brand-mark"></span>
+        <span class="brand-name">雨夜合租</span>
+        <span class="brand-age">18+</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="soundBtn" class="pill-btn" type="button" aria-pressed="false" title="切换环境音">
+          <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="soundLabel">环境音 · 关</span>
+        </button>
+        <button id="homeBtn" class="pill-btn" type="button" hidden>回到标题</button>
+      </div>
+    </header>
+
+    <!-- 标题页 -->
+    <section id="titleScreen" class="screen title-screen" aria-labelledby="gameTitle">
+      <div class="title-copy">
+        <div class="eyebrow"><span>ADULT INTERACTIVE FICTION</span><span class="eyebrow-dot"></span><span>18+</span></div>
+        <h1 id="gameTitle" class="game-title"><span class="title-rain">雨夜</span><span class="title-rent">合租</span></h1>
+        <p class="title-en">RAIN · NIGHT · ROOMMATE</p>
+        <p class="title-lede">暴雨、停电、两瓶冰过的白葡萄酒，<br>还有一个总爱把话说到一半的室友。</p>
+        <div class="title-quote">
+          <span class="quote-line"></span>
+          <p>“来得正好。酒放下，人过来。”</p>
+          <span class="quote-by">—— 沈棠，29 岁</span>
+        </div>
+        <div class="act-preview" aria-hidden="true">
+          <span><b>01</b> 雨夜</span>
+          <span><b>02</b> 烛光</span>
+          <span><b>03</b> 失控</span>
+        </div>
+      </div>
+
+      <aside class="start-card" aria-label="开始游戏">
+        <div class="card-top">
+          <span class="live-dot"></span>
+          <span>今夜 · 22:41 · 暴雨</span>
+          <span class="card-top-age">R18</span>
+        </div>
+        <h2>门已经开了。</h2>
+        <p class="card-sub">由你决定，这场雨会下到哪里。</p>
+
+        <fieldset class="pov-field">
+          <legend>在故事里，你的视角是</legend>
+          <label class="pov-opt">
+            <input type="radio" name="pov" value="male" checked>
+            <span class="pov-box">
+              <span class="pov-avatar">他</span>
+              <span class="pov-text"><b>他</b><small>28 岁 · 男性视角</small></span>
+              <span class="pov-check" aria-hidden="true"></span>
+            </span>
+          </label>
+          <label class="pov-opt">
+            <input type="radio" name="pov" value="female">
+            <span class="pov-box">
+              <span class="pov-avatar">她</span>
+              <span class="pov-text"><b>她</b><small>28 岁 · 女性视角</small></span>
+              <span class="pov-check" aria-hidden="true"></span>
+            </span>
+          </label>
+        </fieldset>
+
+        <button id="startBtn" class="btn btn-primary btn-big" type="button">
+          <span>推门进去</span><span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <button id="resumeBtn" class="btn btn-ghost btn-wide resume-btn" type="button" hidden>
+          <span>继续上次的雨夜</span><span class="resume-meta" id="resumeMeta"></span>
+        </button>
+
+        <div class="card-foot">
+          <span class="tiny-pill">沈棠 · 29 岁</span>
+          <span class="tiny-pill">双向自愿</span>
+          <span class="tiny-pill">约 10 分钟</span>
+        </div>
+        <p class="card-note">含露骨成人内容。进度只保存在本机浏览器。</p>
+      </aside>
+    </section>
+
+    <!-- 游戏页 -->
+    <section id="gameScreen" class="screen game-screen" hidden aria-label="互动故事">
+      <div class="scene-frame">
+        <div id="artPanel" class="art-panel" data-visual="living" data-heat="1">
+          <svg class="art-svg" viewBox="0 0 720 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#20172f"/>
+                <stop offset=".55" stop-color="#22152a"/>
+                <stop offset="1" stop-color="#0a0813"/>
+              </linearGradient>
+              <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0c1734"/>
+                <stop offset=".48" stop-color="#352743"/>
+                <stop offset="1" stop-color="#6d3b4d"/>
+              </linearGradient>
+              <linearGradient id="winSheen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd6c6" stop-opacity=".12"/>
+                <stop offset=".35" stop-color="#ffd6c6" stop-opacity="0"/>
+                <stop offset=".78" stop-color="#8a7cff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#ffcbdc" stop-opacity=".07"/>
+              </linearGradient>
+              <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ffbd92" stop-opacity=".7"/>
+                <stop offset=".55" stop-color="#ff9f85" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#ff9f85" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="candleGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ffb36f" stop-opacity=".72"/>
+                <stop offset=".5" stop-color="#ff7b6c" stop-opacity=".18"/>
+                <stop offset="1" stop-color="#ff7b6c" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sofaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a2a45"/>
+                <stop offset="1" stop-color="#160e21"/>
+              </linearGradient>
+              <linearGradient id="figureA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#261c35"/>
+                <stop offset="1" stop-color="#0a0712"/>
+              </linearGradient>
+              <linearGradient id="figureB" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#38213d"/>
+                <stop offset=".55" stop-color="#1c1227"/>
+                <stop offset="1" stop-color="#0b0814"/>
+              </linearGradient>
+              <linearGradient id="sheetGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5b344d"/>
+                <stop offset=".5" stop-color="#332038"/>
+                <stop offset="1" stop-color="#120d1c"/>
+              </linearGradient>
+              <clipPath id="winClip"><rect x="104" y="82" width="512" height="500" rx="38"/></clipPath>
+              <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="24"/></filter>
+              <filter id="smallBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+
+            <!-- 墙与地板 -->
+            <rect width="720" height="960" fill="url(#wallGrad)"/>
+            <g stroke="#ffd8c8" stroke-opacity=".07">
+              <line x1="48" y1="0" x2="48" y2="960"/>
+              <line x1="672" y1="0" x2="672" y2="960"/>
+            </g>
+            <path d="M0 655 C180 620 540 620 720 655 L720 960 L0 960 Z" fill="#0a0813"/>
+            <path d="M0 655 C180 618 540 618 720 655" fill="none" stroke="#ffd6c6" stroke-opacity=".12" stroke-width="2"/>
+
+            <!-- 窗框与雨夜 -->
+            <rect x="86" y="64" width="548" height="536" rx="54" fill="#090811" stroke="#ffd8c8" stroke-opacity=".16" stroke-width="1.5"/>
+            <rect x="104" y="82" width="512" height="500" rx="38" fill="url(#winSky)"/>
+            <g clip-path="url(#winClip)">
+              <circle cx="486" cy="170" r="70" fill="#ffe7d5" opacity=".08" filter="url(#softBlur)"/>
+              <g fill="#080916" opacity=".95">
+                <rect x="98" y="432" width="70" height="180"/>
+                <rect x="172" y="398" width="46" height="214"/>
+                <rect x="222" y="452" width="88" height="160"/>
+                <rect x="314" y="372" width="62" height="240"/>
+                <rect x="380" y="424" width="84" height="188"/>
+                <rect x="468" y="390" width="54" height="222"/>
+                <rect x="526" y="446" width="94" height="166"/>
+              </g>
+              <g fill="#ffd09c" opacity=".42">
+                <rect x="188" y="424" width="4" height="6" rx="1"/><rect x="198" y="452" width="4" height="6" rx="1"/>
+                <rect x="334" y="402" width="5" height="6" rx="1"/><rect x="352" y="436" width="5" height="6" rx="1"/>
+                <rect x="404" y="458" width="5" height="6" rx="1"/><rect x="440" y="486" width="5" height="6" rx="1"/>
+                <rect x="488" y="420" width="4" height="6" rx="1"/><rect x="504" y="458" width="4" height="6" rx="1"/>
+                <rect x="550" y="480" width="4" height="6" rx="1"/><rect x="250" y="482" width="4" height="6" rx="1"/>
+              </g>
+              <g filter="url(#smallBlur)">
+                <circle cx="158" cy="322" r="26" fill="#ffb177" opacity=".34"/>
+                <circle cx="252" cy="252" r="15" fill="#ff8f95" opacity=".36"/>
+                <circle cx="462" cy="298" r="30" fill="#ffbd86" opacity=".26"/>
+                <circle cx="560" cy="376" r="19" fill="#96beff" opacity=".24"/>
+                <circle cx="342" cy="160" r="11" fill="#ffe3b7" opacity=".46"/>
+                <circle cx="592" cy="238" r="24" fill="#e589c5" opacity=".2"/>
+                <circle cx="206" cy="540" r="34" fill="#ff9c7a" opacity=".2"/>
+              </g>
+              <g stroke="#ffd9cd" stroke-opacity=".2" stroke-width="1.25" stroke-linecap="round">
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="56" style="--x:132px;--d:1.25s;--delay:-.20s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="40" style="--x:176px;--d:1.62s;--delay:-.90s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="62" style="--x:214px;--d:1.10s;--delay:-.45s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="46" style="--x:258px;--d:1.48s;--delay:-.10s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="58" style="--x:300px;--d:1.28s;--delay:-.70s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="38" style="--x:338px;--d:1.72s;--delay:-.35s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="64" style="--x:378px;--d:1.15s;--delay:-.95s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="48" style="--x:420px;--d:1.50s;--delay:-.50s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="56" style="--x:462px;--d:1.20s;--delay:-.05s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="42" style="--x:506px;--d:1.66s;--delay:-.80s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="60" style="--x:548px;--d:1.12s;--delay:-.25s"/>
+                <line class="rain-line" x1="0" y1="0" x2="0" y2="46" style="--x:590px;--d:1.42s;--delay:-.60s"/>
+              </g>
+            </g>
+            <rect x="104" y="82" width="512" height="500" rx="38" fill="url(#winSheen)"/>
+            <path d="M360 84 V580 M106 332 H618" stroke="#090811" stroke-width="11"/>
+            <path d="M360 84 V580 M106 332 H618" stroke="#ffd8c8" stroke-opacity=".09" stroke-width="1.5"/>
+
+            <!-- 窗帘 -->
+            <path d="M60 48 C120 80 124 170 112 268 C100 388 126 510 98 636 L58 656 Z" fill="#2a1427" opacity=".93"/>
+            <path d="M78 58 C112 120 104 240 96 350 C90 468 106 548 88 630" fill="none" stroke="#ffb39c" stroke-opacity=".15" stroke-width="2"/>
+            <path d="M660 48 C604 84 600 170 610 270 C620 390 598 512 624 636 L664 656 Z" fill="#241226" opacity=".9"/>
+            <path d="M644 60 C614 122 620 242 626 352 C632 470 616 550 632 630" fill="none" stroke="#ffb39c" stroke-opacity=".12" stroke-width="2"/>
+
+            <!-- 第一幕：窗边独影 -->
+            <g class="art-group" data-art="living">
+              <ellipse cx="142" cy="780" rx="180" ry="160" fill="url(#lampGlow)"/>
+              <g>
+                <rect x="132" y="748" width="8" height="180" rx="4" fill="#1b1322"/>
+                <rect x="114" y="920" width="48" height="12" rx="6" fill="#17101f"/>
+                <path d="M108 744 L166 744 L154 674 L120 674 Z" fill="#f2b68e" opacity=".34"/>
+                <path d="M108 744 L166 744 L154 674 L120 674 Z" fill="none" stroke="#ffd2b4" stroke-opacity=".28" stroke-width="1.5"/>
+                <ellipse cx="137" cy="744" rx="28" ry="8" fill="#ffd2b4" opacity=".2"/>
+              </g>
+
+              <!-- 沙发与靠垫 -->
+              <ellipse cx="420" cy="880" rx="285" ry="62" fill="#07060d" opacity=".8"/>
+              <rect x="188" y="714" width="416" height="182" rx="54" fill="url(#sofaGrad)"/>
+              <rect x="206" y="736" width="132" height="146" rx="34" fill="#3d2438" opacity=".62"/>
+              <rect x="456" y="736" width="132" height="146" rx="34" fill="#352034" opacity=".58"/>
+              <path d="M188 806 C300 780 476 780 604 806" fill="none" stroke="#ffd6c6" stroke-opacity=".09" stroke-width="2"/>
+
+              <!-- 边桌、酒瓶与两只杯子 -->
+              <rect x="508" y="808" width="168" height="12" rx="6" fill="#472b40"/>
+              <rect x="528" y="820" width="9" height="110" rx="4" fill="#23162b"/>
+              <rect x="646" y="820" width="9" height="110" rx="4" fill="#23162b"/>
+              <path d="M566 706 Q556 730 566 746 L566 810 L584 810 L584 746 Q594 730 584 706 Z" fill="#162229" opacity=".9" stroke="#b6d3cd" stroke-opacity=".35" stroke-width="1.5"/>
+              <rect x="569" y="760" width="12" height="34" rx="2" fill="#e9f1e7" opacity=".22"/>
+              <g>
+                <path d="M616 768 L644 768 L638 794 L622 794 Z" fill="#ffd4c6" opacity=".15"/>
+                <path d="M616 768 L644 768 L638 794 L622 794 Z" fill="none" stroke="#ffd4c6" stroke-opacity=".45" stroke-width="1.5"/>
+                <path d="M630 794 L630 814 M620 814 L640 814" stroke="#ffd4c6" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M620 777 L639 777 L636 789 L624 789 Z" fill="#c74f69" opacity=".5"/>
+              </g>
+              <g>
+                <path d="M462 786 L488 786 L483 810 L467 810 Z" fill="#ffd4c6" opacity=".13"/>
+                <path d="M462 786 L488 786 L483 810 L467 810 Z" fill="none" stroke="#ffd4c6" stroke-opacity=".38" stroke-width="1.5"/>
+                <path d="M475 810 L475 828 M466 828 L484 828" stroke="#ffd6c6" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- 站在窗前的沈棠 -->
+              <g class="sil-one">
+                <ellipse cx="388" cy="856" rx="46" ry="12" fill="#05040a" opacity=".7"/>
+                <circle cx="386" cy="554" r="20" fill="#120e1d"/>
+                <path d="M366 550 C360 520 388 510 405 526 C424 545 424 592 411 626 C409 598 400 581 380 575 C370 571 366 562 366 550 Z" fill="#0a0814"/>
+                <path d="M379 573 C362 589 353 626 349 676 C344 722 339 766 337 818 L341 890 L367 890 L376 790 C381 748 392 705 402 664 C408 634 407 600 400 580 Z" fill="url(#figureB)"/>
+                <path d="M386 580 L392 613 L399 583" fill="none" stroke="#ffbfa8" stroke-opacity=".42" stroke-width="1.6"/>
+                <path d="M360 652 C356 710 349 790 343 884" fill="none" stroke="#ffbfa8" stroke-opacity=".26" stroke-width="2"/>
+                <path d="M348 860 C354 852 360 852 367 860" fill="none" stroke="#ffbfa8" stroke-opacity=".2" stroke-width="1.6"/>
+                <path d="M399 610 C418 630 431 648 446 644" fill="none" stroke="#171123" stroke-width="15" stroke-linecap="round"/>
+                <path d="M399 610 C418 630 431 648 446 644" fill="none" stroke="#ffbfa8" stroke-opacity=".22" stroke-width="2"/>
+                <path d="M444 618 L464 618 L459 637 L449 637 Z" fill="#ffcfb8" opacity=".18"/>
+                <path d="M444 618 L464 618 L459 637 L449 637 Z" fill="none" stroke="#ffcfb8" stroke-opacity=".42" stroke-width="1.2"/>
+                <path d="M454 637 L454 645 M448 645 L460 645" stroke="#ffcfb8" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="386" cy="548" r="20" fill="none" stroke="#ffbfa8" stroke-opacity=".2" stroke-width="1.5"/>
+              </g>
+            </g>
+
+            <!-- 第二幕：烛光双影 -->
+            <g class="art-group" data-art="candle">
+              <ellipse cx="360" cy="820" rx="300" ry="150" fill="url(#candleGlow)" opacity=".85"/>
+              <ellipse cx="360" cy="900" rx="300" ry="50" fill="#07060d" opacity=".8"/>
+              <rect x="128" y="712" width="464" height="194" rx="58" fill="url(#sofaGrad)"/>
+              <rect x="146" y="736" width="128" height="154" rx="36" fill="#3d2438" opacity=".55"/>
+              <rect x="446" y="736" width="128" height="154" rx="36" fill="#352034" opacity=".52"/>
+              <path d="M130 810 C270 780 454 780 590 810" fill="none" stroke="#ffd6c6" stroke-opacity=".11" stroke-width="2"/>
+
+              <g class="breathe">
+                <!-- 你 -->
+                <circle cx="304" cy="618" r="27" fill="url(#figureA)"/>
+                <path d="M258 706 C264 660 282 638 310 635 C338 636 354 656 364 696 L382 816 L240 816 Z" fill="url(#figureA)"/>
+                <path d="M332 641 C342 660 350 682 356 710" fill="none" stroke="#ffbfa8" stroke-opacity=".21" stroke-width="1.8"/>
+                <!-- 沈棠 -->
+                <path d="M420 588 C452 600 458 650 446 700 C434 678 416 652 390 638 Z" fill="#0a0814"/>
+                <circle cx="404" cy="608" r="23" fill="url(#figureB)"/>
+                <path d="M372 656 C384 638 414 634 434 650 C454 668 468 720 470 818 L364 818 C358 764 354 702 372 656 Z" fill="url(#figureB)"/>
+                <path d="M383 645 C396 670 418 678 432 664 C424 694 394 698 371 676 Z" fill="#2e1e38"/>
+                <path d="M408 660 C414 690 418 722 420 766" fill="none" stroke="#ffbfa8" stroke-opacity=".26" stroke-width="1.8"/>
+                <path d="M366 678 C380 684 398 688 410 686" fill="none" stroke="#ffd6c6" stroke-opacity=".15" stroke-width="1.5"/>
+                <!-- 搭在腰上的手 -->
+                <path d="M350 708 C368 714 382 718 396 724" fill="none" stroke="#1b1221" stroke-width="14" stroke-linecap="round"/>
+                <path d="M350 708 C368 714 382 718 396 724" fill="none" stroke="#ffbfa8" stroke-opacity=".27" stroke-width="2"/>
+              </g>
+
+              <!-- 前景小桌与烛台 -->
+              <rect x="226" y="842" width="280" height="18" rx="9" fill="#40243a"/>
+              <rect x="250" y="860" width="14" height="100" rx="6" fill="#1d1326"/>
+              <rect x="474" y="860" width="14" height="100" rx="6" fill="#1d1326"/>
+              <ellipse cx="360" cy="826" rx="120" ry="86" fill="url(#candleGlow)" opacity=".9"/>
+              <rect x="344" y="816" width="32" height="46" rx="9" fill="#e9b58f" opacity=".3"/>
+              <rect x="353" y="828" width="14" height="34" rx="4" fill="#fff0d7"/>
+              <path d="M360 786 C348 804 351 818 360 825 C370 818 372 803 360 786 Z" fill="#ff9967"/>
+              <path d="M360 800 C354 809 355 818 360 822 C365 818 367 808 360 800 Z" fill="#fff7db"/>
+              <!-- 酒瓶与杯 -->
+              <path d="M272 780 Q262 800 272 816 L272 842 L292 842 L292 816 Q302 800 292 780 Z" fill="#18252b" opacity=".92" stroke="#b6d3cd" stroke-opacity=".34" stroke-width="1.5"/>
+              <path d="M418 800 L448 800 L442 826 L424 826 Z" fill="#ffd4c6" opacity=".16"/>
+              <path d="M418 800 L448 800 L442 826 L424 826 Z" fill="none" stroke="#ffd4c6" stroke-opacity=".45" stroke-width="1.5"/>
+              <path d="M433 826 L433 848 M422 848 L444 848" stroke="#ffd4c6" stroke-opacity=".42" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M423 810 L442 810 L438 822 L426 822 Z" fill="#c9556e" opacity=".55"/>
+              <path d="M506 812 L534 812 L528 836 L510 836 Z" fill="#ffd4c6" opacity=".12"/>
+              <path d="M506 812 L534 812 L528 836 L510 836 Z" fill="none" stroke="#ffd4c6" stroke-opacity=".36" stroke-width="1.5"/>
+              <path d="M520 836 L520 854 M510 854 L530 854" stroke="#ffd4c6" stroke-opacity=".34" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- 第三幕：床笫交叠 -->
+            <g class="art-group" data-art="bed">
+              <rect x="0" y="0" width="720" height="960" fill="#0d0815" opacity=".34"/>
+              <ellipse cx="360" cy="860" rx="360" ry="160" fill="url(#candleGlow)" opacity=".5"/>
+              <ellipse cx="190" cy="688" rx="150" ry="52" fill="#ffeade" opacity=".1" transform="rotate(-6 190 688)"/>
+              <ellipse cx="530" cy="652" rx="118" ry="42" fill="#ffeade" opacity=".08" transform="rotate(-11 530 652)"/>
+
+              <!-- 交叠的人影 -->
+              <g class="breathe">
+                <circle cx="252" cy="662" r="28" fill="url(#figureA)"/>
+                <path d="M286 686 C336 678 394 684 446 704 C478 716 496 740 506 770 L300 794 C270 750 254 712 286 686 Z" fill="url(#figureA)"/>
+                <path d="M360 690 C392 684 428 700 450 730 C472 758 472 784 450 804 L332 804 C326 754 334 714 360 690 Z" fill="url(#figureB)"/>
+                <circle cx="356" cy="666" r="24" fill="url(#figureB)"/>
+                <path d="M334 650 C314 676 314 708 324 742 C332 720 344 700 362 692 C382 702 398 720 400 744 C412 712 404 672 380 650 Z" fill="#0a0814"/>
+                <path d="M336 640 C350 632 368 632 380 644" fill="none" stroke="#ffbfa8" stroke-opacity=".26" stroke-width="2"/>
+                <path d="M380 700 C406 706 426 722 440 746" fill="none" stroke="#ffbfa8" stroke-opacity=".32" stroke-width="2"/>
+                <path d="M250 664 C264 654 282 656 294 670" fill="none" stroke="#ffbfa8" stroke-opacity=".23" stroke-width="1.8"/>
+                <!-- 手指搭在背上 -->
+                <path d="M438 736 C452 738 464 746 472 756" fill="none" stroke="#1a1120" stroke-width="12" stroke-linecap="round"/>
+                <path d="M438 736 C452 738 464 746 472 756" fill="none" stroke="#ffbfa8" stroke-opacity=".26" stroke-width="1.8"/>
+              </g>
+
+              <!-- 被子 -->
+              <path d="M0 842 C120 812 214 786 300 798 C398 810 486 766 584 736 C644 718 692 696 720 678 L720 960 L0 960 Z" fill="url(#sheetGrad)"/>
+              <path d="M0 842 C120 812 214 786 300 798 C398 810 486 766 584 736 C644 718 692 696 720 678" fill="none" stroke="#ffc7b6" stroke-opacity=".23" stroke-width="2"/>
+              <path d="M72 900 C210 864 344 868 470 824 C550 798 620 770 720 746" fill="none" stroke="#ffc7b6" stroke-opacity=".09" stroke-width="2"/>
+              <path d="M430 760 C448 758 464 768 470 784" fill="none" stroke="#1c1322" stroke-width="14" stroke-linecap="round"/>
+              <path d="M430 760 C448 758 464 768 470 784" fill="none" stroke="#ffbfa8" stroke-opacity=".24" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div class="art-mood" aria-hidden="true"></div>
+          <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+          <div class="art-topline">
+            <span id="artAct">ACT I · 雨夜</span>
+            <span id="artTime">22:41</span>
+          </div>
+          <div class="art-caption">
+            <span class="avatar-dot" aria-hidden="true">棠</span>
+            <span class="caption-copy"><b>沈棠</b><small>29 岁 · 自由插画师 · 成年人</small></span>
+            <span id="heatLabel" class="heat-pill">微醺</span>
+          </div>
+        </div>
+
+        <div class="story-panel">
+          <div class="story-top">
+            <div id="actPill" class="act-pill">第一幕 · 雨夜</div>
+            <div id="progressDots" class="progress-dots" aria-label="故事进度">
+              <i class="active"></i><i></i><i></i>
+            </div>
+          </div>
+
+          <div class="stats-row" id="statsRow" aria-label="关系数值">
+            <div class="stat" data-stat="heart">
+              <div class="stat-head"><span>心动</span><b id="heartVal">35</b></div>
+              <div class="stat-bar" role="progressbar" aria-label="心动" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><i id="heartBar"></i></div>
+            </div>
+            <div class="stat" data-stat="trust">
+              <div class="stat-head"><span>信任</span><b id="trustVal">40</b></div>
+              <div class="stat-bar" role="progressbar" aria-label="信任" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><i id="trustBar"></i></div>
+            </div>
+            <div class="stat" data-stat="desire">
+              <div class="stat-head"><span>欲念</span><b id="desireVal">20</b></div>
+              <div class="stat-bar" role="progressbar" aria-label="欲念" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><i id="desireBar"></i></div>
+            </div>
+          </div>
+
+          <div class="story-scroll" id="storyScroll" tabindex="0">
+            <div class="story-content" id="storyContent" aria-live="polite"></div>
+          </div>
+
+          <div class="story-foot">
+            <span id="footHint">点击文字或按空格：显示全部</span>
+            <span class="autosave-tag"><i></i>进度自动保存</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结局页 -->
+    <section id="endingScreen" class="screen ending-screen" hidden aria-labelledby="endingTitle">
+      <div class="ending-card">
+        <div class="ending-kicker">THE NIGHT ENDS · 本夜结局</div>
+        <div class="ending-rank" id="endingRank">S</div>
+        <h2 class="ending-title" id="endingTitle">余震未平</h2>
+        <p class="ending-quote" id="endingQuote"></p>
+        <div class="ending-stats">
+          <div class="ending-stat"><span>心动</span><b id="endHeart">0</b></div>
+          <div class="ending-stat"><span>信任</span><b id="endTrust">0</b></div>
+          <div class="ending-stat"><span>欲念</span><b id="endDesire">0</b></div>
+        </div>
+        <div class="ending-actions">
+          <button id="restartBtn" class="btn btn-primary" type="button">再淋一次雨</button>
+          <button id="switchPovBtn" class="btn btn-ghost" type="button">换一个视角</button>
+          <button id="toTitleBtn" class="btn btn-quiet" type="button">回到标题</button>
+        </div>
+        <p class="ending-note">所有角色均为 18 岁以上成年人 · 这是虚构故事</p>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>雨夜合租 · 一个发生在停电夜晚的成人互动故事</span>
+      <span>18+ · 虚构作品 · 双向自愿</span>
+    </footer>
+  </div>
+
+  <!-- 18+ 入口 -->
+  <div id="gate" class="overlay gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div id="gateMain">
+        <div class="gate-mark" aria-hidden="true">18+</div>
+        <div class="gate-kicker">BEFORE YOU OPEN THE DOOR</div>
+        <h2 id="gateTitle">在推门之前</h2>
+        <p>本作品是面向成年人的虚构互动小说，包含<strong>露骨的情色描写</strong>。</p>
+        <p>所有出场人物均为 <strong>18 岁以上的成年人</strong>。故事里的每一次推进，都出于双方明确、可随时撤回的同意。</p>
+        <div class="gate-actions">
+          <button id="gateEnter" class="btn btn-primary btn-big" type="button">我已满 18 岁 · 进入雨夜</button>
+          <button id="gateLeave" class="btn btn-quiet btn-wide" type="button">我还没有满 18 岁，离开</button>
+        </div>
+        <p class="gate-note">点击进入即表示你已成年，并自愿阅读成人虚构内容。</p>
+      </div>
+      <div id="gateClosed" hidden>
+        <div class="gate-mark gate-mark-quiet" aria-hidden="true">门</div>
+        <div class="gate-kicker">DOOR CLOSED</div>
+        <h2>雨夜还没开始。</h2>
+        <p>你退回了门外。这里只留给 18 岁以上的成年人。</p>
+        <div class="gate-actions">
+          <button id="gateReconsider" class="btn btn-ghost btn-big" type="button">我改变主意了</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
